@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      CLINICA_DB_HOST: db
+      CLINICA_DB_USER: clinica
+      CLINICA_DB_PASSWORD: ${DEMO_DB_PASSWORD:?Configura .env}
+      CLINICA_DB_DATABASE: softwarekush_demo
+      CLINICA_DEMO_PASSWORD: ${CLINICA_DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - fotos_demo:/var/www/html/softwarekush/config/photos
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: softwarekush_demo
+      MARIADB_USER: clinica
+      MARIADB_PASSWORD: ${DEMO_DB_PASSWORD:?Configura .env}
+      MARIADB_ROOT_PASSWORD: ${DEMO_ROOT_PASSWORD:?Configura .env}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - datos_demo:/var/lib/mysql
+volumes:
+  datos_demo:
+  fotos_demo:

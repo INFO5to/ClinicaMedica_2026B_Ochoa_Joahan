@@ -1,0 +1,31 @@
+# Configuración privada y archivos de ejecución
+/config/database.php
+/config/mail.php
+/config/cacert.pem
+/config/photos/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.zip
+*.sql.gz
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Historial local con información de la instalación y del personal
+/LEEME.md
+/ETAPA1.md
+# Solo se publican los avatares genéricos
+/img/*
+!/img/default.png
+!/img/avatar-default.svg
+!/img/avatar-silueta.svg
+# Archivos heredados de la tienda anterior, sin uso en la clínica
+/icons/
+/js/products.js
+/css/products_styles.css
+/css/styles.css
+/pages/PHPMailer/
+*.map
