@@ -3,16 +3,20 @@
   "dockerComposeFile": "compose.yaml",
   "service": "web",
   "workspaceFolder": "/var/www/html/softwarekush",
-  "initializeCommand": ["bash", ".devcontainer/preparar.sh"],
+  "initializeCommand": [
+    "bash",
+    ".devcontainer/preparar.sh"
+  ],
   "postCreateCommand": "bash .devcontainer/iniciar.sh",
   "shutdownAction": "stopCompose",
   "overrideCommand": false,
-  "forwardPorts": [80],
+  "forwardPorts": [
+    80
+  ],
   "portsAttributes": {
     "80": {
       "label": "Clínica Médica",
-      "onAutoForward": "openBrowser",
-      "visibility": "private"
+      "onAutoForward": "openBrowser"
     }
   }
 }
