@@ -18,13 +18,28 @@ Los módulos señalados como «Próximamente» todavía no están implementados.
 
 ## Demostración para el docente
 
-La demostración utiliza una base independiente y únicamente datos ficticios. El enlace temporal y la contraseña se entregan por separado; no se publican contraseñas de acceso en este repositorio.
+La demostración utiliza una base independiente y únicamente datos ficticios. Puedes iniciarla en línea con el botón de Codespaces de abajo. La contraseña se genera en cada instancia y no se publica en este repositorio.
 
 La cuenta **MaestroDemo** permite revisar administración y el espacio médico. En el menú administrativo, **Mi consultorio** abre el panel médico. Para ver el listado de usuarios debes reconfirmar la misma contraseña de esa cuenta de demostración.
 
 Un enlace temporal depende de que la computadora anfitriona, MySQL, el servidor de demostración y el túnel permanezcan encendidos. No sustituye un alojamiento permanente.
 
 GitHub almacena este código, pero GitHub Pages no ejecuta PHP ni MySQL. Para una instalación permanente utiliza un alojamiento compatible o los contenedores incluidos.
+
+## Abrir en línea con GitHub Codespaces
+
+[![Abrir demostración en Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/INFO5to/ClinicaMedica_2026B_Ochoa_Joahan?quickstart=1)
+
+1. Abre el botón anterior e inicia sesión en GitHub. En la página de creación revisa la cuenta que asume el uso y elige la máquina más pequeña disponible.
+2. Pulsa **Create codespace**. La primera preparación descarga las imágenes, crea PHP/MariaDB e instala los datos ficticios; puede tardar varios minutos.
+3. Al terminar, en la terminal aparece **MaestroDemo** y la contraseña generada para esa instancia. Si necesitas verla de nuevo, ejecuta `bash .devcontainer/iniciar.sh`.
+4. En **PORTS / PUERTOS**, abre el puerto **80** en el navegador. La raíz redirige a `/softwarekush/`.
+5. Para que el docente entre directamente sin abrir su propio entorno, el propietario puede cambiar **solo el puerto 80** a **Public / Público** y compartir su URL y la cuenta de demostración. La base de datos no publica puertos.
+6. Mantén activo el Codespace durante la revisión y detenlo al terminar. Un Codespace detenido deja de servir la página; no es alojamiento permanente.
+
+Codespaces requiere cuenta de GitHub y consume la cuota de esa cuenta. No es necesario modificar el límite de gasto para usar la cuota incluida. Si no hay cuota disponible, detente antes de activar facturación. Revisa la información oficial de [cuota y uso](https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage).
+
+Las claves de cada instancia se generan dentro de archivos `*.runtime.env` ignorados por Git. No se publican las claves del equipo local. Si el docente prefiere, puede usar el botón para crear su propia instancia privada y obtener su propia contraseña.
 
 ## Ejecutar con XAMPP
 

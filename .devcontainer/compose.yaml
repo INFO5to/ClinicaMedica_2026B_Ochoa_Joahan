@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file: web.runtime.env
+    volumes:
+      - ..:/var/www/html/softwarekush:cached
+      - fotos_codespace:/var/www/html/softwarekush/config/photos
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb:10.11
+    env_file: db.runtime.env
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - datos_codespace:/var/lib/mysql
+volumes:
+  datos_codespace:
+  fotos_codespace:

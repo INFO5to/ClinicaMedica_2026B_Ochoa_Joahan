@@ -1,5 +1,5 @@
 Options -Indexes
-RedirectMatch 404 "(^|/)\.git(/|$)"
+RedirectMatch 404 "(^|/)\."
 <FilesMatch "^(\.|Dockerfile$|compose\.yaml$|README\.md$)">
     Require all denied
 </FilesMatch>

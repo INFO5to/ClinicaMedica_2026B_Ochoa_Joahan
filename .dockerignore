@@ -16,3 +16,4 @@ icons
 pages/PHPMailer
 *.zip
 *.log
+**/*.runtime.env
